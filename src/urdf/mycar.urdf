@@ -45,7 +45,7 @@
     <visual name='base_link_visual'>
       <origin xyz="0 0 0" rpy=" 0 0 0"/>
       <geometry>
-        <mesh filename="package://car_nav2/meshes/mycar.dae" />
+        <mesh filename="package://car_nav2/meshes/my_car.glb" />
       </geometry>
     </visual>
 
