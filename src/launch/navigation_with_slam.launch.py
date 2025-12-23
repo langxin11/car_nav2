@@ -1,3 +1,26 @@
+"""
+navigation_with_slam.launch.py
+描述: 启动 RViz、Slam Toolbox（在线建图）、Nav2 导航以及交互式标记控制的组合场景。
+功能: 加载 car_nav2 包资源、启动 slam_toolbox 进行建图，启动 nav2_bringup 进行导航，并可选启动 RViz 和交互式 twist marker。
+
+参数:
+    - `rviz` (bool): 是否启动 RViz，默认 true。
+    - `rviz_config`: RViz 配置文件名，位于 `rviz/`，默认 `navigation.rviz`。
+    - `use_sim_time` (bool): 是否使用仿真时间，默认 True。
+
+使用示例:
+    - 启动默认建图+导航+RViz：
+            ros2 launch car_nav2 navigation_with_slam.launch.py
+
+    - 仅启动建图+导航（不打开 RViz）：
+            ros2 launch car_nav2 navigation_with_slam.launch.py rviz:=false
+
+注意:
+    - 依赖 `interactive_marker_twist_server` 包用于 RViz 交互式控制；如未安装请执行：
+            sudo apt install ros-jazzy-interactive-marker-twist-server
+    - 确保 `GZ_SIM_RESOURCE_PATH` 包含模型路径，launch 会自动附加 car_nav2 上级目录。
+"""
+
 import os
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription

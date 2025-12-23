@@ -1,3 +1,25 @@
+"""
+mapping.launch.py
+描述: 仅用于建图（SLAM）的启动文件。启动 Slam Toolbox 在线建图流程，
+        可选打开 RViz，并提供交互式 twist marker 控制。
+
+参数:
+    - `rviz` (bool): 是否启动 RViz，默认 true。
+    - `rviz_config`: RViz 配置文件（位于 `rviz/`，默认 `mapping.rviz`）。
+    - `use_sim_time` (bool): 是否使用仿真时间，默认 True。
+
+使用示例:
+    - 启动建图+RViz：
+            ros2 launch car_nav2 mapping.launch.py
+    - 仅建图（不打开 RViz）：
+            ros2 launch car_nav2 mapping.launch.py rviz:=false
+
+注意:
+    - 依赖 `interactive_marker_twist_server` 包；如未安装：
+            sudo apt install ros-jazzy-interactive-marker-twist-server
+    - 启动前需已在另一个终端运行仿真与机器人（例如 `spawn_robot.launch.py`）。
+"""
+
 import os
 from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
